@@ -1137,6 +1137,64 @@ body{background:radial-gradient(ellipse at 91% 12%,rgba(204,229,243,.38),transpa
   .brand-tagline{font-size:.61rem!important}
 }
 
+
+/* Restrained map polish: preserve the original map + country-selector layout. */
+.nav{padding-left:clamp(9px,1.3vw,18px)!important}
+.map-layout{align-items:start!important}
+.map-panel{align-self:start!important;height:auto!important;min-height:0!important}
+.map-wrapper{min-height:0!important}
+/* Keep the existing airy blue ocean and all original pastel-pink vulnerability tiers. */
+.world-map>rect{fill:#e7f3fb!important}
+.country-path{stroke:#b482a0!important;stroke-width:.88!important;stroke-linejoin:round!important;vector-effect:non-scaling-stroke;transition:fill .17s ease,stroke .17s ease,stroke-width .17s ease!important}
+.country-path.is-unavailable{stroke:#c5b6c5!important;stroke-width:.69!important}
+/* A light pink hover, not a deep green, for both available and unavailable countries. */
+.country-path.is-available:hover,.country-path.is-available:focus-visible{fill:#ffb9d9!important;stroke:#b14e88!important;stroke-width:1.7!important;outline:none!important}
+.country-path.is-unavailable:hover{fill:#e8e2e8!important;stroke:#c5b6c5!important;stroke-width:.69!important}
+.country-path.is-active{stroke:#bd5a93!important;stroke-width:1.8!important}
+.map-tooltip{background:#fff4fa!important;border:1px solid #ecc4d8!important;color:#74405f!important;box-shadow:0 7px 20px rgba(154,94,131,.15)!important}
+/* Keep the original legend, but align the gradient with the tuned pink palette. */
+.legend-gradient{background:linear-gradient(90deg,#f7c6e0,#ef9dcb,#e477b3,#cd5798,#a83e7c)!important}
+.footer-primary{align-items:flex-start!important;text-align:left!important}
+.footer-primary .bibliography-button{margin-left:0!important;margin-right:auto!important}
+.footer-primary .bibliography-prompt{text-align:left!important}
+@media(max-width:650px){.nav{padding-left:10px!important}.map-layout{align-items:stretch!important}}
+
+
+/* December 2026: brighter original pink tiers, no map-country outlines. */
+.country-path,.country-path.is-unavailable,.country-path.is-available,
+.country-path:hover,.country-path:focus,.country-path:focus-visible,
+.country-path.is-available:hover,.country-path.is-available:focus-visible,
+.country-path.is-unavailable:hover,.country-path.is-active{
+  stroke:none!important;stroke-width:0!important;
+}
+.country-path.is-available:hover,.country-path.is-available:focus-visible{
+  fill:#ffc0dd!important;filter:brightness(1.045);outline:none!important;
+}
+.country-path.is-unavailable:hover{fill:#e8e2e8!important;filter:none!important}
+.legend-gradient{background:linear-gradient(90deg,#ffd3e8,#ffb2d8,#ff8bc3,#fa6dae,#e64e98)!important}
+
+/* Berry & Wilted Peony: only refresh pink accents and restore fine map gaps. */
+:root{--pink-1:#f4dce2;--pink-2:#F0CFD8;--pink-3:#9a134c}
+.brand-main{color:#9a134c!important}
+.brand-script{color:#b13a69!important}
+.brand-mark{color:#9a134c!important}
+.brand-mark svg [fill="#d977aa"]{fill:#F0CFD8!important}
+.brand-tagline{color:#9e687c!important}
+/* Water-blue seams read as gaps, not contrasting country outlines. */
+.country-path,.country-path.is-unavailable,.country-path.is-available{
+  stroke:#e7f3fb!important;stroke-width:1.05!important;
+  stroke-linejoin:round!important;vector-effect:non-scaling-stroke!important;
+}
+.country-path:hover,.country-path:focus,.country-path:focus-visible,
+.country-path.is-available:hover,.country-path.is-available:focus-visible,
+.country-path.is-unavailable:hover,.country-path.is-active{
+  stroke:#e7f3fb!important;stroke-width:1.05!important;
+}
+.country-path.is-available:hover,.country-path.is-available:focus-visible{fill:#F0CFD8!important;filter:brightness(1.08)!important}
+.legend-gradient{background:linear-gradient(90deg,#F0CFD8,#c97695,#b94978,#aa285f,#9a134c)!important}
+.map-tooltip{background:#fff6f8!important;border-color:#F0CFD8!important;color:#9a134c!important}
+.bibliography-button{background:#ecd0d8!important;border-color:#F0CFD8!important;color:#9a134c!important;box-shadow:0 4px 0 #dfc0c9!important}
+.bibliography-button-icon{color:#9a134c!important}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav"><a class="logo brand-wordmark" href="#/" aria-label="ClimaVerse home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="19.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".48"/><path d="M12 30c9-6 17-6 25-14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M24 24c-6-1-9-6-8-11 5 0 10 3 11 9M28 21c-.5-5 3-9 8-10 1 6-2 10-8 12" fill="#d977aa" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/><circle cx="11" cy="12" r="1.7" fill="#d977aa"/><path d="m37 32 1.6 3.5L42 37l-3.4 1.5L37 42l-1.5-3.5L32 37l3.5-1.5Z" fill="#d977aa"/></svg></span><span class="brand-type"><span class="brand-main">Clima</span><span class="brand-script">Verse</span></span><span class="brand-tagline">Striving towards a more resilient world.</span></a></div></header>
@@ -1159,7 +1217,7 @@ const availableCountries=()=>Object.entries(names).filter(([code])=>scoreOf(code
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function nameOf(id){return names[id]||map.find(x=>x.code===id)?.name||id}
 function scoreOf(id){return Object.prototype.hasOwnProperty.call(scoreList,id)?Math.round(scoreList[id]*1000)/10:null}
-function colorOf(id){const v=scoreOf(id);if(v===null)return '#e8e2e8';if(v<30)return '#f8d9ea';if(v<35)return '#f3b8d8';if(v<40)return '#eb8fc2';if(v<50)return '#d868a4';return '#a84079'}
+function colorOf(id){const v=scoreOf(id);if(v===null)return '#e8e2e8';if(v<28)return '#F0CFD8';if(v<29.5)return '#c97695';if(v<30.5)return '#b94978';if(v<31.5)return '#aa285f';return '#9a134c'}
 function scoreHTML(id){const s=scoreOf(id);return s===null?'Coming soon':`${s.toFixed(1)} / 100`}
 const sourceNote='Scores shown are 2024 ND-GAIN vulnerability values multiplied by 100 for readability. Higher means more vulnerable; this is NOT a measured damage or disaster-impact score. Missing scores are marked in gray and are not assumed to be low risk.';
 
@@ -1250,10 +1308,7 @@ function sourcesPage(){
 function route(){const parts=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/').filter(Boolean);if(parts[0]==='sources')return sourcesPage();if(parts[0]==='country'&&names[parts[1]]){if(scoreOf(parts[1])===null)return world();if(parts[2]&&categories.some(c=>c.id===parts[2]))return detail(parts[1],parts[2]);return dashboard(parts[1]);}return world()}
 function world(){
   document.title='Explore the world | ClimaVerse';
-  document.getElementById('app').innerHTML=`<section class="hero"><div class="shell">
-    <p class="map-intro">Explore the map. Select a colored country to see its climate story. On phones, swipe across the map to explore.</p>
-  </div></section>
-  <section class="map-page"><div class="shell map-layout">
+  document.getElementById('app').innerHTML=`<section class="map-page"><div class="shell map-layout">
     <div class="panel map-panel">
       <div class="map-wrapper" id="mapwrapper"><svg class="world-map" viewBox="24 12 834 418" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive world map. Only highlighted countries can be opened; gray countries show no data loaded when hovered over."><rect width="882" height="442" fill="#e9f2ef"/>
         ${map.map(x=>`<path class="country-path ${scoreOf(x.code)===null?'is-unavailable':'is-available'}" ${scoreOf(x.code)===null?'aria-disabled="true"':'tabindex="0" role="link"'} aria-label="${escapeHTML(x.name)}: ${escapeHTML(scoreOf(x.code)===null?'No data loaded':scoreHTML(x.code))}" data-code="${escapeHTML(x.code)}" fill="${colorOf(x.code)}" d="${x.path}"><title>${escapeHTML(x.name)} — ${escapeHTML(scoreOf(x.code)===null?'No data loaded':scoreHTML(x.code))}</title></path>`).join('')}
