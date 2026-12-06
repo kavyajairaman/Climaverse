@@ -1,18 +1,17 @@
-# ClimaVerse — restored pastel map edition
+# ClimaVerse — Deep Berry & Light Peony (Midnight Blue Hover)
 
-The original map and country selector layout is restored. The map retains its original pastel-pink scale with more vibrant pinks, delicate country borders, and pale pink hover effects. The header, footer sources button, and extra map intro have small layout refinements. France-only map geography is preserved.
+ClimaVerse is an interactive climate learning website with 17 available countries, climate-category dashboards, research references, and a responsive world map.
 
-Upload `index.html`, `country-data.js`, and `README.md` to your GitHub repository root. Enable GitHub Pages from the main branch root.
+## Map colors and interactions
 
-Latest map update: richer pink pastel fills, no country outlines; original layout and France-only European highlight kept.
+- Vulnerability color scale: **Light Wilted Peony `#F0CFD8` → Deep Berry `#9A134C`**, with intermediate shades representing ND-GAIN vulnerability ranges.
+- **Hover/focus highlight: Midnight Blue `#1B2452`**. This blue appears only while pointing to or keyboard-focusing an available country; moving away restores its original vulnerability color. The highlight is not a vulnerability tier.
+- Thin pale-blue gaps separate countries. Unavailable countries remain gray and non-clickable.
+- Metropolitan France and Corsica link to France’s dashboard. Suriname and French Guiana remain separate gray, non-clickable map shapes.
+- The original map/country-selector layout, left-positioned ClimaVerse logo and sources button, and U.S./Canada research pages remain in place.
 
-Palette update: Deep Berry #9A134C and lighter Wilted Peony #F0CFD8. Light blue internal map seams remain.
+## Publish with GitHub Pages
 
-Map color scale: verified 2024 ND-GAIN vulnerability values are grouped using thresholds 28, 29.5, 30.5, and 31.5 (on the 0–100 display scale). The five map shades run from lighter Wilted Peony (#F0CFD8) to Deep Berry (#9A134C); they preserve vulnerability ordering and are not equal-interval bins.
+Extract the ZIP and upload **all three files** — `index.html`, `country-data.js`, and `README.md` — directly to the **root** of your `Climaverse` GitHub repository (branch `main`). Commit the changes, and confirm GitHub Pages is deployed from `main` / `(root)`.
 
-
-Map correction: metropolitan France and Corsica are France’s highlighted map shape. Suriname and French Guiana appear as gray, non-clickable geographic shapes with no France linkage.
-
-Map hover update: available countries retain their precise vulnerability swatch on hover and use a subtle sky-blue outline instead. Country gaps, France/Suriname geography, and all existing pages are preserved.
-
-Latest change: active hover/focus is deep midnight blue (#1B2452), distinct from all berry/peony vulnerability colors.
+If a published page still shows older pink-hover behavior, ensure the upload commit finished, then perform a hard refresh or open your published site in a private/incognito browser window.

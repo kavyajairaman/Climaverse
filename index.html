@@ -1143,12 +1143,11 @@ body{background:radial-gradient(ellipse at 91% 12%,rgba(204,229,243,.38),transpa
 .map-layout{align-items:start!important}
 .map-panel{align-self:start!important;height:auto!important;min-height:0!important}
 .map-wrapper{min-height:0!important}
-/* Keep the existing airy blue ocean and all original pastel-pink vulnerability tiers. */
+/* Preserve ocean color and the berry/peony vulnerability tiers. */
 .world-map>rect{fill:#e7f3fb!important}
 .country-path{stroke:#b482a0!important;stroke-width:.88!important;stroke-linejoin:round!important;vector-effect:non-scaling-stroke;transition:fill .17s ease,stroke .17s ease,stroke-width .17s ease!important}
 .country-path.is-unavailable{stroke:#c5b6c5!important;stroke-width:.69!important}
-/* A light pink hover, not a deep green, for both available and unavailable countries. */
-.country-path.is-available:hover,.country-path.is-available:focus-visible{fill:#ffb9d9!important;stroke:#b14e88!important;stroke-width:1.7!important;outline:none!important}
+
 .country-path.is-unavailable:hover{fill:#e8e2e8!important;stroke:#c5b6c5!important;stroke-width:.69!important}
 .country-path.is-active{stroke:#bd5a93!important;stroke-width:1.8!important}
 .map-tooltip{background:#fff4fa!important;border:1px solid #ecc4d8!important;color:#74405f!important;box-shadow:0 7px 20px rgba(154,94,131,.15)!important}
@@ -1160,7 +1159,7 @@ body{background:radial-gradient(ellipse at 91% 12%,rgba(204,229,243,.38),transpa
 @media(max-width:650px){.nav{padding-left:10px!important}.map-layout{align-items:stretch!important}}
 
 
-/* December 2026: brighter original pink tiers, no map-country outlines. */
+/* Historical color adjustments; final hovered state is midnight blue. */
 .country-path,.country-path.is-unavailable,.country-path.is-available,
 .country-path:hover,.country-path:focus,.country-path:focus-visible,
 .country-path.is-available:hover,.country-path.is-available:focus-visible,
@@ -1190,45 +1189,11 @@ body{background:radial-gradient(ellipse at 91% 12%,rgba(204,229,243,.38),transpa
 .country-path.is-unavailable:hover,.country-path.is-active{
   stroke:#e7f3fb!important;stroke-width:1.05!important;
 }
-.country-path.is-available:hover,.country-path.is-available:focus-visible{fill:#F0CFD8!important;filter:brightness(1.08)!important}
+
 .legend-gradient{background:linear-gradient(90deg,#F0CFD8,#c97695,#b94978,#aa285f,#9a134c)!important}
 .map-tooltip{background:#fff6f8!important;border-color:#F0CFD8!important;color:#9a134c!important}
 .bibliography-button{background:#ecd0d8!important;border-color:#F0CFD8!important;color:#9a134c!important;box-shadow:0 4px 0 #dfc0c9!important}
 .bibliography-button-icon{color:#9a134c!important}
-
-/* Hover is an interaction signal, never a change in vulnerability tier.
-   The base color stays identical to the corresponding ND-GAIN map swatch. */
-.country-path.is-available:hover,
-.country-path.is-available:focus-visible {
-  fill:var(--country-original-fill)!important;
-  filter:drop-shadow(0 0 2px rgba(59,130,164,.38))!important;
-  stroke:#4b91b5!important;
-  stroke-width:2.25!important;
-  stroke-linejoin:round!important;
-  outline:none!important;
-}
-.country-path.is-available:not(:hover):not(:focus-visible){
-  filter:none!important;
-}
-/* Gray, unavailable places stay unchanged even on hover. */
-.country-path.is-unavailable:hover,
-.country-path.is-unavailable:focus-visible {
-  fill:#e8e2e8!important;
-  filter:none!important;
-  stroke:#e7f3fb!important;
-  stroke-width:1.05!important;
-}
-
-/* Gentle interactive highlight: no blue border or changed vulnerability color tier. */
-.country-path.is-available:hover,
-.country-path.is-available:focus-visible {
-  fill:var(--country-original-fill)!important;
-  stroke:#e7f3fb!important;
-  stroke-width:1.05!important;
-  filter:brightness(1.16) saturate(1.08) drop-shadow(0 0 4px rgba(255,255,255,.9))!important;
-  outline:none!important;
-}
-.country-path.is-available:focus-visible {filter:brightness(1.16) saturate(1.08) drop-shadow(0 0 4px rgba(255,255,255,.9))!important}
 
 /* Midnight-blue hover is outside the berry/peony vulnerability palette.
    A temporary navy fill signals interaction, not a changed vulnerability score. */
@@ -1244,6 +1209,15 @@ body{background:radial-gradient(ellipse at 91% 12%,rgba(204,229,243,.38),transpa
 .country-path.is-unavailable:hover,
 .country-path.is-unavailable:focus-visible {
   fill:#e8e2e8!important;
+  stroke:#e7f3fb!important;
+  stroke-width:1.05!important;
+  filter:none!important;
+}
+/* Verified navy hover: a temporary visual selection, never part of the vulnerability legend. */
+.world-map .country-path.is-available:hover,
+.world-map .country-path.is-available:focus-visible,
+.world-map .country-path.is-available.midnight-highlight {
+  fill:#1B2452!important;
   stroke:#e7f3fb!important;
   stroke-width:1.05!important;
   filter:none!important;
@@ -1383,6 +1357,13 @@ function world(){
   document.querySelectorAll('.country-path').forEach(el=>{
     const id=el.dataset.code,available=scoreOf(id)!==null;
     if(available){
+      // Direct SVG fill assignment guarantees the specified midnight-blue highlight.
+      const showMidnight=()=>{el.classList.add('midnight-highlight');el.style.setProperty('fill','#1B2452','important');};
+      const restoreVulnerability=()=>{el.classList.remove('midnight-highlight');el.style.removeProperty('fill');};
+      el.addEventListener('pointerenter',showMidnight);
+      el.addEventListener('pointerleave',restoreVulnerability);
+      el.addEventListener('focus',showMidnight);
+      el.addEventListener('blur',restoreVulnerability);
       el.addEventListener('click',()=>location.hash=`/country/${id}`);
       el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.hash=`/country/${id}`;}});
     }
